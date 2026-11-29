@@ -285,9 +285,7 @@ overwrite Thursday's lineups (the ones you entered, which the lineup
 scorecard grades). The only manual step each week is downloading those
 CSVs from the FanDuel lobby.
 
-Single-game slates, and classic slates that kick off before Sunday (their
-main projections are Tuesday's, from before that week's injury reports),
-are **re-projected at slate time**: the injury report
+Every slate is **re-projected at slate time**: the injury report
 and depth chart are refreshed, the slate's own O/IR/D/NA tags are
 applied as "Out" (FanDuel's game-day inactive tag is the only pre-kickoff
 record of a Monday-night scratch; nflverse's report stops at Friday), and
@@ -295,7 +293,12 @@ just the slate's teams are projected into
 `outputs/projections/{season}_w{week:02d}_slate{id}.csv`. The week's
 main projection file is untouched, so the scorecard keeps grading the
 Sunday-morning call. With Nacua tagged inactive for the week 2 Monday
-game, Davante Adams moved from 9.6 to 13.0 projected.
+game, Davante Adams moved from 9.6 to 13.0 projected. Off-day slates
+need it because their main projections are Tuesday's, from before that
+week's injury reports; the Sunday main slate needs it too, because
+anyone ruled out after Friday still carries a full projection and
+inflates his team's Vegas-anchor sum (week 12 2026: Parker Washington
+and Bhayshul Tuten, JAX's WR1 and RB1, tagged O but projected ~18 each).
 
 How many lineups the automated run builds is set in `config.toml`
 (`[lineups]`: `cash`, `gpp`, `gpp_stack`, `min_diff`, `max_exposure` for

@@ -187,12 +187,15 @@ def build_slate_outputs(season: int, week: int) -> None:
                   "(existing value sheet and lineups kept)")
             continue
         print(f"{slate.name}: {fmt} slate")
-        proj = None
-        # the main projections are from the last weekly run (Tuesday for a
-        # Thursday slate, before that week's injury reports): re-project
-        # anything that isn't the Sunday-morning main slate
-        if fmt == "tournament" or off_day_suffix(season, week, teams):
-            proj = reproject_slate(season, week, slate, raw)
+        # re-project every slate with its own O/IR/D/NA tags. Off-day slates
+        # need it because the main projections are from the last weekly run
+        # (Tuesday for a Thursday slate, before that week's injury reports);
+        # the Sunday main slate needs it because nflverse's report stops at
+        # Friday, and players ruled out after that still carry full
+        # projections and inflate their team's Vegas-anchor sum (2026 w12:
+        # JAX's WR1 and RB1 out, each still projected ~18). None = fall back
+        # to the week's main projections.
+        proj = reproject_slate(season, week, slate, raw)
         sheet = build_value_sheet(season, week, slate, projections_path=proj)
         sheet_path = value_sheet_path(season, week, slate)
         for mode, n, stack, cap in lineup_plans(fmt, lu_cfg):
